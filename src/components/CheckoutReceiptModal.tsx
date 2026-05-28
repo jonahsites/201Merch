@@ -221,7 +221,7 @@ export default function CheckoutReceiptModal({
             <div className="flex items-center justify-center space-x-1.5 pt-2">
               <Heart className="h-4 w-4 text-carolina fill-carolina animate-pulse" />
               <span className="font-athletic text-2.5xl font-black italic tracking-wider leading-none text-jetblack">
-                ONE CITY. ONE MOVEMENT. ONE 201.
+                THIS IS 201.
               </span>
             </div>
 

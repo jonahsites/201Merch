@@ -29,7 +29,7 @@ import CheckoutReceiptModal from './components/CheckoutReceiptModal';
 
 export default function App() {
   const [cart, setCart] = React.useState<CartItem[]>([]);
-  const [activeCategory, setActiveCategory] = React.useState<string>('all');
+  const [activeCollection, setActiveCollection] = React.useState<string>('all');
   const [activeSection, setActiveSection] = React.useState<string>('catalog');
   const [isReceiptOpen, setIsReceiptOpen] = React.useState(false);
   const [isBeatPlaying, setIsBeatPlaying] = React.useState(false);
@@ -250,8 +250,8 @@ export default function App() {
 
   // Filter Catalog selection
   const filteredProducts = PRODUCTS.filter((product) => {
-    if (activeCategory === 'all') return true;
-    return product.category === activeCategory;
+    if (activeCollection === 'all') return true;
+    return product.collection === activeCollection;
   });
 
   // Newsletter Submit
@@ -274,12 +274,12 @@ export default function App() {
       {/* STICKY STYLISH ACCESSORY BAR ON TOP EDGE */}
       <div className="w-full bg-[#050505] border-b border-white/5 py-1.5 px-4 text-center select-none relative z-50 text-[10px] tracking-[0.2em] font-mono text-silver/60 flex items-center justify-between">
         <div className="hidden sm:flex items-center space-x-2">
-          <span>STITCHING DEPT: STAGE 01</span>
-          <span className="text-carolina">● STABILIZED</span>
+          <span>ESTABLISHED IN NEW JERSEY</span>
+          <span className="text-carolina">● ORIGINAL APPAREL</span>
         </div>
         <div className="mx-auto sm:mx-0 flex items-center space-x-1">
           <Flame className="h-3.5 w-3.5 text-carolina animate-pulse" />
-          <span>ONE CITY. ONE MOVEMENT. ONE 201. • FREE DOMESTIC DELIVERIES</span>
+          <span>THIS IS 201. • FREE DOMESTIC DELIVERIES</span>
         </div>
         
         {/* SYNTH SPEED CONTROL FLIERS */}
@@ -339,26 +339,39 @@ export default function App() {
                   EXPLORE <span className="text-carolina">THE RELEASE</span>
                 </h2>
                 <p className="font-sans text-sm text-silver/60 mt-2 max-w-lg">
-                  Designed inside the city bounds. High GSM cotton garments, stitched vector crown insignias, and Carolina highlights. Built Different.
+                  Engineered for active training and real street environments. Structured into premium themed collections, designed with heavy organic cottons and precise stitch finishes.
                 </p>
               </div>
 
               {/* Filtering Controls */}
               <div className="flex flex-wrap gap-2 pt-2 md:pt-0">
-                {['all', 'streetwear', 'sports', 'legacy', 'accessories'].map((category) => (
-                  <button
-                    key={category}
-                    id={`filter-${category}`}
-                    onClick={() => setActiveCategory(category)}
-                    className={`h-9 px-4 rounded-xs font-athletic text-lg tracking-wider uppercase transition-all duration-200 ${
-                      activeCategory === category
-                        ? 'bg-carolina text-jetblack font-bold'
-                        : 'border border-silver/10 hover:border-silver/30 text-silver hover:bg-[#121212]'
-                    }`}
-                  >
-                    {category === 'all' ? 'ALL FIT' : category}
-                  </button>
-                ))}
+                {['all', 'Core', 'Built on Family', 'All Black', 'Carolina', 'Code Pink', 'Legacy'].map((col) => {
+                  const isSelected = activeCollection === col;
+                  let btnStyle = "border border-silver/10 hover:border-carolina text-silver hover:text-white hover:bg-[#0c0c0c]";
+                  
+                  if (isSelected) {
+                    if (col === 'All Black') {
+                      btnStyle = "bg-black text-white border-2 border-white hover:bg-black/90 font-extrabold shadow-[0_0_15px_rgba(255,255,255,0.25)] scale-[1.03]";
+                    } else if (col === 'Carolina') {
+                      btnStyle = "bg-carolina text-jetblack border-2 border-carolina font-extrabold shadow-[0_0_15px_rgba(107,174,214,0.3)] scale-[1.03]";
+                    } else if (col === 'Code Pink') {
+                      btnStyle = "bg-[#FFC0CB] text-jetblack border-2 border-white font-extrabold shadow-[0_0_15px_rgba(255,192,203,0.3)] scale-[1.03]";
+                    } else {
+                      btnStyle = "bg-carolina text-jetblack font-extrabold border-2 border-carolina scale-[1.03]";
+                    }
+                  }
+
+                  return (
+                    <button
+                      key={col}
+                      id={`filter-${col.replace(/\s+/g, '-').toLowerCase()}`}
+                      onClick={() => setActiveCollection(col)}
+                      className={`h-10 px-4 rounded-none font-athletic text-base tracking-wider uppercase transition-all duration-300 cursor-pointer ${btnStyle}`}
+                    >
+                      {col === 'all' ? 'ALL DROPS' : col === 'All Black' ? '★ ALL BLACK DROP' : col}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -384,15 +397,20 @@ export default function App() {
       <section className="py-20 bg-coal relative border-b border-carolina/10 overflow-hidden bg-grit">
         <div className="mx-auto max-w-7xl px-4 md:px-8 relative z-10">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center space-x-2 text-carolina mb-2">
+            <a 
+              href="https://www.instagram.com/201customsllc?utm_source=qr" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="inline-flex items-center space-x-2 text-carolina hover:text-white transition-colors mb-2 cursor-pointer"
+            >
               <Instagram className="h-4 w-4" />
-              <span className="font-mono text-xs tracking-widest font-semibold uppercase">@201.CULTURE CREW FEED</span>
-            </div>
+              <span className="font-mono text-xs tracking-widest font-semibold uppercase">@201CUSTOMSLLC FEED</span>
+            </a>
             <h3 className="font-athletic text-4xl md:text-6.5xl font-black italic text-white uppercase leading-none">
               MEMBER FIT OUTS IN THE STREET
             </h3>
             <p className="font-sans text-sm text-silver/50 tracking-wide mt-1">
-              Tag <span className="text-carolina">#201CULTURE</span> to highlight your armor and secure priority drop keys.
+              Tag <span className="text-carolina">#201CUSTOMS</span> on Instagram to highlight your fit and be featured.
             </p>
           </div>
 
@@ -434,7 +452,7 @@ export default function App() {
               SUBSCRIBE FOR EXCLUSIVE UPDATES
             </h3>
             <p className="font-sans text-xs md:text-sm text-silver/60 max-w-md mx-auto leading-relaxed">
-              Sign up your core email to obtain immediate cryptographic dispatch warnings, custom stadium jersey sales, and private batch keycodes.
+              Join the movement. Enter your email to receive first access to limited edition athletic-wear collections, exclusive discounts, and drop notifications.
             </p>
 
             <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row items-stretch gap-2 max-w-md mx-auto pt-2">
@@ -442,15 +460,15 @@ export default function App() {
                 type="email"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="ENTER SQUAD EMAIL FOR DROP KEYS"
+                placeholder="ENTER EMAIL FOR DROP ALERTS"
                 required
                 className="flex-1 bg-[#121212] border border-silver/15 px-4 py-3 text-white placeholder-silver/30 font-athletic text-xl tracking-widest uppercase focus:outline-none focus:border-carolina focus:ring-1 focus:ring-carolina/20 transition-all rounded-sm"
               />
               <button
                 type="submit"
-                className="bg-carolina hover:bg-carolina/90 text-jetblack font-athletic text-xl font-bold tracking-widest px-6 py-3 transition-all duration-300 rounded-sm"
+                className="bg-carolina hover:bg-[#5aa4cc] text-jetblack font-athletic text-xl font-bold tracking-widest px-6 py-3 transition-all duration-300 rounded-sm cursor-pointer"
               >
-                OBTAIN DROP KEY
+                JOIN MOVEMENT
               </button>
             </form>
 
@@ -462,7 +480,7 @@ export default function App() {
                   exit={{ height: 0, opacity: 0 }}
                   className="font-mono text-xs text-green-400 mt-2 font-bold uppercase"
                 >
-                  ★ Drop key dispatched! Welcome to the 201 legacy squadron. Check your inbox.
+                  ★ Welcome to the 201 family. You will be notified on our next drop!
                 </motion.p>
               )}
             </AnimatePresence>
@@ -495,58 +513,57 @@ export default function App() {
             </div>
 
             <p className="font-sans text-xs text-silver/60 leading-relaxed font-light">
-              Designing heavy industrial sports armor and urban lifestyle garments directly from the city core since day one. Streetwear • Sports • Legacy.
+              Designing premium sports apparel and urban lifestyle garments since day one. Built on Family, Driven by Legacy.
             </p>
 
             {/* Quick social indices */}
             <div className="flex space-x-3 pt-2">
-              <a href="#instagram" className="p-2 border border-silver/10 hover:border-carolina rounded-xs text-silver hover:text-carolina transition-colors" aria-label="Our Instagram profile">
+              <a href="https://www.instagram.com/201customsllc?utm_source=qr" target="_blank" rel="noopener noreferrer" className="p-2 border border-silver/10 hover:border-carolina rounded-xs text-silver hover:text-carolina transition-colors cursor-pointer" aria-label="Our Instagram profile">
                 <Instagram className="h-4 w-4" />
               </a>
-              <a href="#twitter" className="p-2 border border-silver/10 hover:border-carolina rounded-xs text-silver hover:text-carolina transition-colors" aria-label="Our Twitter profile">
+              <a href="https://www.instagram.com/201customsllc?utm_source=qr" target="_blank" rel="noopener noreferrer" className="p-2 border border-silver/10 hover:border-carolina rounded-xs text-silver hover:text-carolina transition-colors cursor-pointer" aria-label="Our Twitter profile">
                 <Twitter className="h-4 w-4" />
               </a>
-              <a href="#flame" className="p-2 border border-silver/10 hover:border-carolina rounded-xs text-silver hover:text-carolina transition-colors" aria-label="Join the community loop">
+              <a href="#catalog" className="p-2 border border-silver/10 hover:border-carolina rounded-xs text-silver hover:text-carolina transition-colors cursor-pointer" aria-label="Join the community loop">
                 <Flame className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick link anchors */}
+          {/* Decorative navigation anchors */}
           <div className="md:col-span-5 grid grid-cols-2 gap-4 text-left">
             <div>
-              <span className="font-bold text-white tracking-wider block mb-3 uppercase">SYSTEM INDEX</span>
+              <span className="font-bold text-white tracking-wider block mb-3 uppercase">NAVIGATION</span>
               <ul className="space-y-1.5 font-medium">
                 <li>
-                  <a href="#catalog" className="hover:text-carolina transition-colors block">STREET CATALOGS</a>
+                  <a href="#catalog" className="hover:text-carolina transition-colors block">COLLECTIONS</a>
                 </li>
                 <li>
-                  <a href="#heritage" className="hover:text-carolina transition-colors block">HERITAGE PILLARS</a>
+                  <a href="#heritage" className="hover:text-carolina transition-colors block">OUR STORY</a>
                 </li>
                 <li>
-                  <a href="https://201culture.com" className="hover:text-carolina transition-colors block">OFFICIAL REGISTERED SITE</a>
+                  <a href="https://www.instagram.com/201customsllc?utm_source=qr" target="_blank" rel="noopener noreferrer" className="hover:text-carolina transition-colors block">INSTAGRAM UPDATES</a>
                 </li>
               </ul>
             </div>
             <div>
-              <span className="font-bold text-white tracking-wider block mb-3 uppercase">HELP & SUPPORT SQUAD</span>
-              <ul className="space-y-1.5 font-medium">
-                <li><a href="#shipping" className="hover:text-carolina transition-colors">CITY DELIVERY INFO</a></li>
-                <li><a href="#returns" className="hover:text-carolina transition-colors">RETURN COMPLIANCE</a></li>
-                <li><a href="#sizing" className="hover:text-carolina transition-colors">STITCHING SIZE CARDS</a></li>
-                <li><a href="#contact" className="hover:text-carolina transition-colors">CONTACT SQUAD DEPOT</a></li>
+              <span className="font-bold text-white tracking-wider block mb-3 uppercase">CUSTOMER CARE</span>
+              <ul className="space-y-1.5 font-medium border-none p-0 bg-transparent">
+                <li><a href="#catalog" className="hover:text-carolina transition-colors block">SHIPPING INFO</a></li>
+                <li><a href="#catalog" className="hover:text-carolina transition-colors block">RETURNS & REFUNDS</a></li>
+                <li><a href="#catalog" className="hover:text-carolina transition-colors block">RETAIL SIZING GUIDE</a></li>
+                <li><a href="#catalog" className="hover:text-carolina transition-colors block">SUPPORT DEPOT</a></li>
               </ul>
             </div>
           </div>
 
-          {/* Technical registers */}
+          {/* Brand Promise */}
           <div className="md:col-span-3 space-y-3 text-left">
-            <span className="font-bold text-white tracking-wider block uppercase">SYSTEM COORDINATES</span>
-            <div className="bg-[#0c0c0c] border border-white/5 p-3 font-mono text-[9px] text-silver/60 space-y-1 rounded-sm leading-normal">
-              <div>HOST: CLOUDCONTAINER 99</div>
-              <div>LOC: ZONE US EAST 1</div>
-              <div>COORD: 40.7128° N, 74.0060° W</div>
-              <div className="text-carolina">PORT: 3000 // SYSTEM STABLE</div>
+            <span className="font-bold text-white tracking-wider block uppercase">OUR PROMISE</span>
+            <div className="bg-[#0c0c0c] border border-white/5 p-4 font-mono text-[10px] text-silver/60 space-y-2 rounded-sm leading-normal">
+              <p>Simple designs. Premium materials. Hand-crafted precision. That is what makes 201 official.</p>
+              <div className="h-px bg-white/5 my-2"></div>
+              <div className="text-carolina font-bold tracking-widest">BUILT ON FAMILY • FOR THE CULTURE</div>
             </div>
           </div>
 
@@ -554,7 +571,7 @@ export default function App() {
 
         {/* Global low end Copyright banner */}
         <div className="border-t border-white/5 mt-10 pt-6 text-center max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-silver/40">
-          <span>© 2026 201 CULTURE // REGISTERED SPORT TRADEMARKS INC. GENERAL STREETWEAR PATENTS SECURED.</span>
+          <span>© 2026 201 APPAREL // ALL RIGHTS RESERVED. ATHLETIC AND STREET CULTURE INC.</span>
           <span className="text-carolina">"BUILT DIFFERENT. DESTINED FOR MORE. THIS IS 201."</span>
         </div>
 

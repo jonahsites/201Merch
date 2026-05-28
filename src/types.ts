@@ -8,10 +8,13 @@ export interface Product {
   name: string;
   tagline: string;
   category: 'streetwear' | 'sports' | 'legacy' | 'accessories';
+  collection: 'Core' | 'Built on Family' | 'All Black' | 'Carolina' | 'Code Pink' | 'Legacy';
   price: number;
   description: string;
   details: string[];
   image: string;
+  images?: string[];
+  modelInfo?: string;
   sizes: string[];
   colors: { name: string; hex: string }[];
   isCustomizable?: boolean;

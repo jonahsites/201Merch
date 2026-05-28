@@ -111,9 +111,9 @@ export default function BrandHeritage() {
           <div className="relative h-96 bg-jetblack border border-silver/15 overflow-hidden flex items-center justify-center rounded-sm">
             {/* Dark background graphic */}
             <img
-              src="/src/assets/images/skyline_hero_1779897436522.png"
+              src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=800&q=80"
               alt="Street sports aesthetic backdrop"
-              className="absolute inset-0 w-full h-full object-cover opacity-25 filter grayscale contrast-125"
+              className="absolute inset-0 w-full h-full object-cover opacity-15 filter grayscale contrast-125"
               referrerPolicy="no-referrer"
             />
             
@@ -129,15 +129,15 @@ export default function BrandHeritage() {
               </div>
 
               <span className="font-extrabold font-athletic text-4xl text-white text-stroke-carolina tracking-widest leading-none">
-                201 CULTURE
+                THIS IS 201.
               </span>
-              <span className="font-brush text-xl text-carolina -mt-2.5">LEGACY DIVISION</span>
-              <span className="font-mono text-[9px] text-silver/40 tracking-widest uppercase mt-2">© 2026 GENERAL URBAN REGISTERED</span>
+              <span className="font-brush text-xl text-carolina -mt-2.5">ATHLETIC DEPT</span>
+              <span className="font-mono text-[9px] text-silver/40 tracking-widest uppercase mt-2">© 2026 ORIGINAL HOOD WEAR</span>
             </div>
 
             {/* Corner Tech labels */}
-            <div className="absolute top-3 left-4 font-mono text-[9px] text-silver/30">DEPT 001 A</div>
-            <div className="absolute bottom-3 right-4 font-mono text-[9px] text-carolina uppercase font-semibold">ON THE GRID</div>
+            <div className="absolute top-3 left-4 font-mono text-[9px] text-silver/30">DIVISION 201</div>
+            <div className="absolute bottom-3 right-4 font-mono text-[9px] text-carolina uppercase font-semibold">BUILT ON FAMILY</div>
           </div>
 
         </div>

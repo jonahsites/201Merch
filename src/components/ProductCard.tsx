@@ -19,6 +19,12 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps):
   const [selectedColor, setSelectedColor] = React.useState(product.colors[0]);
   const [hasAdded, setHasAdded] = React.useState(false);
   const [showDetails, setShowDetails] = React.useState(false);
+  const [activeImage, setActiveImage] = React.useState(product.image);
+  const [showSizeGuide, setShowSizeGuide] = React.useState(false);
+
+  React.useEffect(() => {
+    setActiveImage(product.image);
+  }, [product.image]);
 
   const handleQuickAdd = () => {
     onAddToCart({
@@ -54,21 +60,50 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps):
 
       {/* Product Image Stage */}
       <div className="relative aspect-square w-full overflow-hidden bg-jetblack border-b border-silver/15">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter contrast-[1.02]"
-          referrerPolicy="no-referrer"
-        />
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={activeImage}
+            initial={{ opacity: 0.8 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0.8 }}
+            transition={{ duration: 0.2 }}
+            src={activeImage}
+            alt={product.name}
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter contrast-[1.02]"
+            referrerPolicy="no-referrer"
+          />
+        </AnimatePresence>
         
         {/* Shadow Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 opacity-60"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 opacity-60 pointer-events-none"></div>
+
+        {/* Thumbnail Selector Overlay */}
+        {product.images && product.images.length > 0 && (
+          <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5 bg-black/40 p-1.5 backdrop-blur-md border border-white/5 rounded-xs">
+            {product.images.map((imgUrl, idx) => (
+              <button
+                key={idx}
+                onMouseEnter={() => setActiveImage(imgUrl)}
+                onClick={() => setActiveImage(imgUrl)}
+                className={`h-11 w-11 rounded-none overflow-hidden border transition-all duration-200 cursor-pointer ${
+                  activeImage === imgUrl 
+                    ? 'border-carolina scale-105 shadow-[0_0_8px_rgba(107,174,214,0.4)]' 
+                    : 'border-white/20 hover:border-white/50 opacity-70 hover:opacity-100'
+                }`}
+              >
+                <img src={imgUrl} alt="Thumbnail angle" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+              </button>
+            ))}
+          </div>
+        )}
         
         {/* Quick View absolute overlay triggers */}
-        <div className="absolute bottom-3 right-3 flex space-x-1.5 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute bottom-3 left-3 flex space-x-1.5 opacity-90 transition-opacity duration-300">
           <button
             onClick={() => setShowDetails(!showDetails)}
-            className="p-2 bg-coal/80 border border-silver/15 text-white hover:text-carolina rounded-xs transition-colors"
+            className={`p-2 border rounded-xs transition-colors cursor-pointer ${
+              showDetails ? 'bg-carolina border-carolina text-jetblack' : 'bg-coal/80 border-silver/15 text-white hover:text-carolina'
+            }`}
             title="Item Details"
           >
             <Info className="h-4 w-4" />
@@ -81,8 +116,8 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps):
         <div>
           {/* Header row */}
           <div className="flex items-start justify-between">
-            <span className="font-mono text-[10px] tracking-widest text-[#B2DBF1] uppercase">
-              {product.category} STYLE
+            <span className="font-mono text-[10px] tracking-widest text-[#B2DBF1] uppercase font-bold">
+              {product.collection} Collection
             </span>
             <div className="flex items-center text-carolina font-mono text-sm font-semibold">
               <Tag className="h-3.5 w-3.5 mr-1" />
@@ -104,17 +139,78 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps):
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                className="overflow-hidden mt-3 border-t border-silver/10 pt-3"
+                className="overflow-hidden mt-3 border-t border-silver/10 pt-3 space-y-3"
               >
-                <span className="font-mono text-[9px] text-carolina block mb-1 font-bold">ARMOR SPECS:</span>
-                <ul className="space-y-1">
-                  {product.details.map((detail, index) => (
-                    <li key={index} className="font-sans text-[10px] text-silver/70 flex items-center">
-                      <Disc className="h-2 w-2 text-carolina mr-1.5 flex-shrink-0" />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* Full Description sentence */}
+                <p className="font-sans text-[11px] text-silver/90 leading-relaxed">
+                  {product.description}
+                </p>
+
+                {/* Fit Advice & Fabric weight */}
+                {product.modelInfo && (
+                  <div className="bg-coal/40 border border-white/5 p-2 rounded-xs">
+                    <span className="font-mono text-[9px] text-[#A6CCD1]/70 block font-bold uppercase">FIT PROFILE:</span>
+                    <p className="font-sans text-[10px] text-carolina font-light">{product.modelInfo}</p>
+                  </div>
+                )}
+
+                {/* Sizing grid toggle */}
+                <div className="pt-1">
+                  <button
+                    onClick={() => setShowSizeGuide(!showSizeGuide)}
+                    className="font-mono text-[9px] text-carolina hover:text-[#5aa4cc] underline underline-offset-2 transition-colors cursor-pointer uppercase block"
+                  >
+                    {showSizeGuide ? '✕ CLOSE SIZE GUIDE' : '✦ VIEW SIZING MEASUREMENTS'}
+                  </button>
+
+                  <AnimatePresence>
+                    {showSizeGuide && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden mt-2 border border-silver/10 bg-[#080808] p-2 rounded-xs"
+                      >
+                        <table className="w-full text-[9px] font-mono text-silver">
+                          <thead>
+                            <tr className="border-b border-silver/10 text-carolina">
+                              <th className="py-1 text-left">SIZE</th>
+                              <th className="py-1 text-center">CHEST (IN)</th>
+                              <th className="py-1 text-center">LENGTH (IN)</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {[
+                              { s: 'S', c: '36-38', l: '27' },
+                              { s: 'M', c: '38-40', l: '28' },
+                              { s: 'L', c: '41-43', l: '29' },
+                              { s: 'XL', c: '44-46', l: '30' },
+                              { s: 'XXL', c: '47-49', l: '31' }
+                            ].map((row) => (
+                              <tr key={row.s} className="border-b border-white/5 hover:bg-white/5">
+                                <td className="py-1 text-left font-bold text-white">{row.s}</td>
+                                <td className="py-1 text-center">{row.c}</td>
+                                <td className="py-1 text-center">{row.l}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <div>
+                  <span className="font-mono text-[9px] text-[#A6CCD1]/70 block mb-1 font-bold uppercase">ARMOR SPECS:</span>
+                  <ul className="space-y-1">
+                    {product.details.map((detail, index) => (
+                      <li key={index} className="font-sans text-[10px] text-silver/70 flex items-center">
+                        <Disc className="h-1.5 w-1.5 text-carolina mr-1.5 flex-shrink-0" />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
