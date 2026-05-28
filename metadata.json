@@ -1,0 +1,6 @@
+{
+  "name": "201 Merchandise",
+  "description": "201 CULTURE: Streetwear, Sports, and Legacy. A premium, high-contrast streetwear brand catalog and interactive jersey customized experience built for the culture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
